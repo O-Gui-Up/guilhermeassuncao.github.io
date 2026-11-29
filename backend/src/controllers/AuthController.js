@@ -34,13 +34,19 @@ export async function realizarLogin(req, res) {
       });
     }
 
-    const usuarioAutorizado = process.env.SUPABASE_AUTHORIZED_USER_ID;
+const usuarioAutorizado = process.env.SUPABASE_AUTHORIZED_USER_ID;
 
-    if (data.user.id !== usuarioAutorizado) {
-      return res.status(403).json({
-        erro: "Esta conta não está autorizada a acessar o portfólio."
-      });
-    }
+if (!usuarioAutorizado) {
+  return res.status(500).json({
+    erro: "Identificador da conta autorizada não configurado."
+  });
+}
+
+if (data.user.id !== usuarioAutorizado) {
+  return res.status(403).json({
+    erro: "Esta conta não está autorizada a acessar o portfólio."
+  });
+}
 
     return res.status(200).json({
       mensagem: "Login realizado com sucesso.",

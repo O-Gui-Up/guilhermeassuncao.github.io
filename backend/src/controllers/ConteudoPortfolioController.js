@@ -2,6 +2,7 @@
 import {
   cadastrarConteudo,
   listarConteudos,
+  buscarConteudoPorId,
   atualizarConteudo,
   excluirConteudo
 } from "../services/ConteudoPortfolioService.js";
@@ -45,6 +46,26 @@ export async function obterConteudos(req, res) {
 
     return res.status(500).json({
       erro: "Não foi possível consultar os conteúdos."
+    });
+  }
+}
+
+export async function obterConteudoPorId(req, res) {
+  try {
+    const conteudo = await buscarConteudoPorId(
+      req.params.id,
+      supabase
+    );
+
+    return res.status(200).json({
+      dados: conteudo
+    });
+
+  } catch (error) {
+    console.error("Erro ao consultar conteúdo:", error.message);
+
+    return res.status(error.status || 500).json({
+      erro: error.message
     });
   }
 }
