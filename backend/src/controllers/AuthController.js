@@ -71,3 +71,45 @@ if (data.user.id !== usuarioAutorizado) {
     });
   }
 }
+
+export async function realizarLogout(req, res) {
+  try {
+    const cabecalhoAutorizacao = req.headers.authorization;
+
+    if (!cabecalhoAutorizacao?.startsWith("Bearer ")) {
+      return res.status(401).json({
+        erro: "Token de autenticação não informado."
+      });
+    }
+
+    const accessToken = cabecalhoAutorizacao.slice(7);
+
+    const resposta = await fetch(
+      `${process.env.SUPABASE_URL}/auth/v1/logout?scope=local`,
+      {
+        method: "POST",
+        headers: {
+          apikey: process.env.SUPABASE_ANON_KEY,
+          Authorization: `Bearer ${accessToken}`
+        }
+      }
+    );
+
+    if (!resposta.ok) {
+      return res.status(401).json({
+        erro: "Não foi possível encerrar a sessão."
+      });
+    }
+
+    return res.status(200).json({
+      mensagem: "Sessão encerrada com sucesso."
+    });
+
+  } catch (error) {
+    console.error("Erro ao realizar logout:", error.message);
+
+    return res.status(500).json({
+      erro: "Ocorreu um erro interno ao encerrar a sessão."
+    });
+  }
+}

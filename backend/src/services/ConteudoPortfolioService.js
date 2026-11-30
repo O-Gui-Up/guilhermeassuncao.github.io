@@ -10,6 +10,7 @@ export async function cadastrarConteudo(dados, idUsuario, supabase) {
       secao: conteudo.secao,
       bimestre: conteudo.bimestre,
       area_conhecimento: conteudo.area_conhecimento,
+      materia: conteudo.materia,
       descricao: conteudo.descricao,
       id_usuario: idUsuario
     })
@@ -75,6 +76,7 @@ export async function atualizarConteudo(id, dados, idUsuario, supabase) {
       secao: conteudo.secao,
       bimestre: conteudo.bimestre,
       area_conhecimento: conteudo.area_conhecimento,
+      materia: conteudo.materia,
       descricao: conteudo.descricao
     })
     .eq("id", id)
@@ -192,42 +194,44 @@ export async function excluirConteudo(id, idUsuario, supabase) {
       throw erro;
     }
   });
-// 4. Remove os arquivos do Supabase Storage
-if (caminhosArquivos.length > 0) {
-  const {
-    data: arquivosRemovidos,
-    error: erroRemocao
-  } = await supabase
-    .storage
-    .from("portfolio-imagens")
-    .remove(caminhosArquivos);
 
-  if (erroRemocao) {
-    const erro = new Error(
-      "Não foi possível remover as imagens do Storage. O conteúdo não foi excluído."
+  // 4. Remove os arquivos do Supabase Storage
+  if (caminhosArquivos.length > 0) {
+    const {
+      data: arquivosRemovidos,
+      error: erroRemocao
+    } = await supabase
+      .storage
+      .from("portfolio-imagens")
+      .remove(caminhosArquivos);
+
+    if (erroRemocao) {
+      const erro = new Error(
+        "Não foi possível remover as imagens do Storage. O conteúdo não foi excluído."
+      );
+      erro.status = 500;
+
+      throw erro;
+    }
+
+    const caminhosRemovidos = new Set(
+      (arquivosRemovidos || []).map((arquivo) => arquivo.name)
     );
-    erro.status = 500;
 
-    throw erro;
+    const todosArquivosRemovidos = caminhosArquivos.every(
+      (caminho) => caminhosRemovidos.has(caminho)
+    );
+
+    if (!todosArquivosRemovidos) {
+      const erro = new Error(
+        "O Supabase não confirmou a remoção de todas as imagens. O conteúdo não foi excluído."
+      );
+      erro.status = 500;
+
+      throw erro;
+    }
   }
 
-  const caminhosRemovidos = new Set(
-    (arquivosRemovidos || []).map((arquivo) => arquivo.name)
-  );
-
-  const todosArquivosRemovidos = caminhosArquivos.every(
-    (caminho) => caminhosRemovidos.has(caminho)
-  );
-
-  if (!todosArquivosRemovidos) {
-    const erro = new Error(
-      "O Supabase não confirmou a remoção de todas as imagens. O conteúdo não foi excluído."
-    );
-    erro.status = 500;
-
-    throw erro;
-  }
-}
   // 5. Exclui o conteúdo do banco de dados
   const { data, error } = await supabase
     .from("conteudos_portfolio")
