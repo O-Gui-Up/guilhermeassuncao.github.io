@@ -18,36 +18,46 @@ const secoesAnuais = [
     titulo: 'Reflexão Crítica',
     descricao:
       'Momentos desafiadores ao longo da trajetória escolar e como essas experiências fortaleceram a resiliência, paciência e capacidade de solucionar problemas.',
-    imagem: 'reflexao-critica.png',
+    adesivo: '✦',
+    classeAdesivo: 'adesivo-reflexao',
   },
   {
     titulo: 'Conexões Interdisciplinares',
     descricao:
       'Como os conteúdos vistos em sala se relacionam com outras disciplinas ou áreas do conhecimento?',
-    imagem: 'conexoes-interdisciplinares.png',
+    adesivo: '♡',
+    classeAdesivo: 'adesivo-conexoes',
   },
   {
     titulo: 'Aprendizados da Escola para a Vida',
-    descricao: '',
-    imagem: 'aprendizados-escola.png',
+    descricao:
+      'Reflexão sobre como as experiências vividas na escola contribuirão para a vida em sociedade.',
+    adesivo: '💾',
+    classeAdesivo: 'adesivo-aprendizados',
   },
 ]
 
 const secoesBimestrais = [
   {
     titulo: 'Fundamentos Teóricos',
-    descricao: '',
-    imagem: 'fundamentos-teoricos.png',
+    descricao:
+      'Resumo das principais teorias, conceitos e metodologias aprendidas.',
+    adesivo: '📖',
+    classeAdesivo: 'adesivo-fundamentos',
   },
   {
     titulo: 'Participação em Sala de Aula',
-    descricao: '',
-    imagem: 'participacao-sala.png',
+    descricao:
+      'Registro das discussões, atividades e principais temas abordados.',
+    adesivo: '☻',
+    classeAdesivo: 'adesivo-participacao',
   },
   {
     titulo: 'Projetos e Trabalhos Desenvolvidos',
-    descricao: '',
-    imagem: 'projetos-trabalhos.png',
+    descricao:
+      'Descrição de atividades práticas, trabalhos e pesquisas realizadas com evidências visuais.',
+    adesivo: '🎨',
+    classeAdesivo: 'adesivo-projetos',
   },
 ]
 
@@ -597,9 +607,12 @@ async function removerImagem(conteudo, imagem) {
             </h2>
 
             <div className="conteudo-secao">
-              <div className="espaco-imagem">
-                Imagem
-              </div>
+<div
+  className={`espaco-imagem ${secao.classeAdesivo}`}
+  aria-hidden="true"
+>
+  <span>{secao.adesivo}</span>
+</div>
 
               {secao.descricao && (
                 <p>{secao.descricao}</p>
@@ -1045,20 +1058,28 @@ if (paginaAtual === 'secao') {
             abrirModalSecaoAnual,
           )}
 
-          <aside className="lista-bimestres">
-            <h2>Bimestres</h2>
 
-            {bimestres.map((bimestre) => (
-              <button
-                className="botao-bimestre"
-                type="button"
-                key={bimestre.numero}
-                onClick={() => abrirModalBimestre(bimestre.numero)}
-              >
-                <span>{bimestre.nome}</span>
-              </button>
-            ))}
-          </aside>
+<aside className="lista-bimestres">
+  <h2>Bimestres</h2>
+
+  {bimestres.map((bimestre) => (
+    <button
+      className="botao-bimestre"
+      type="button"
+      key={bimestre.numero}
+      onClick={() => abrirModalBimestre(bimestre.numero)}
+      aria-label={bimestre.nome}
+    >
+      <img
+        src={`/gifs/bimestre-${bimestre.numero}.gif`}
+        alt=""
+        aria-hidden="true"
+      />
+      <span>{bimestre.nome}</span>
+    </button>
+  ))}
+</aside>
+
         </div>
 
         <div className="area-botao-informatica">
@@ -1090,16 +1111,14 @@ if (paginaAtual === 'secao') {
             </div>
           </div>
 
-          <div className="conteudo-boas-vindas">
-            <div className="mensagem-boas-vindas">
-              <h2>Bem-vindo(a) ao meu Portfólio!</h2>
-              <p>Reflexões, projetos e aprendizados</p>
-            </div>
 
-            <div className="espaco-personagem">
-              Personagem
-            </div>
-          </div>
+<div className="conteudo-boas-vindas">
+  <div className="mensagem-boas-vindas">
+    <h2>Bem-vindo(a) ao meu Portfólio!</h2>
+    <p>Um espaço para compartilhar minhas reflexões, projetos e aprendizados ao longo do ano letivo.</p>
+  </div>
+</div>
+
         </header>
 
         <nav className="menu-principal" aria-label="Menu principal">
