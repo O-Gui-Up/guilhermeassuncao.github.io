@@ -15,15 +15,15 @@ import './App.css'
 
 const secoesAnuais = [
   {
-    titulo: 'ReflexÃ£o CrÃ­tica',
+    titulo: 'Reflexão Crítica',
     descricao:
-      'Momentos desafiadores ao longo da trajetÃ³ria escolar e como essas experiÃªncias fortaleceram a resiliÃªncia, paciÃªncia e capacidade de solucionar problemas.',
+      'Momentos desafiadores ao longo da trajetória escolar e como essas experiências fortaleceram a resiliência, paciência e capacidade de solucionar problemas.',
     imagem: 'reflexao-critica.png',
   },
   {
-    titulo: 'ConexÃµes Interdisciplinares',
+    titulo: 'Conexões Interdisciplinares',
     descricao:
-      'Como os conteÃºdos vistos em sala se relacionam com outras disciplinas ou Ã¡reas do conhecimento?',
+      'Como os conteúdos vistos em sala se relacionam com outras disciplinas ou áreas do conhecimento?',
     imagem: 'conexoes-interdisciplinares.png',
   },
   {
@@ -35,12 +35,12 @@ const secoesAnuais = [
 
 const secoesBimestrais = [
   {
-    titulo: 'Fundamentos TeÃ³ricos',
+    titulo: 'Fundamentos Teóricos',
     descricao: '',
     imagem: 'fundamentos-teoricos.png',
   },
   {
-    titulo: 'ParticipaÃ§Ã£o em Sala de Aula',
+    titulo: 'Participação em Sala de Aula',
     descricao: '',
     imagem: 'participacao-sala.png',
   },
@@ -53,9 +53,9 @@ const secoesBimestrais = [
 
 const materiasInformatica = [
   'Banco de Dados',
-  'CodificaÃ§Ã£o para Back-end',
+  'Codificação para Back-end',
   'Desenvolvimento de APIs',
-  'InteraÃ§Ã£o com APIs',
+  'Interação com APIs',
   'Projeto de Back-end',
   'Projeto de Front-end',
   'Testes de Back-end',
@@ -65,15 +65,15 @@ const materiasInformatica = [
 const areasConhecimento = [
   'Humanas',
   'Linguagens',
-  'MatemÃ¡tica',
+  'Matemática',
   'Natureza',
 ]
 
 const bimestres = [
-  { numero: 1, nome: '1Âº Bimestre' },
-  { numero: 2, nome: '2Âº Bimestre' },
-  { numero: 3, nome: '3Âº Bimestre' },
-  { numero: 4, nome: '4Âº Bimestre' },
+  { numero: 1, nome: '1º Bimestre' },
+  { numero: 2, nome: '2º Bimestre' },
+  { numero: 3, nome: '3º Bimestre' },
+  { numero: 4, nome: '4º Bimestre' },
 ]
 
 const musicas = [
@@ -84,7 +84,7 @@ const musicas = [
   },
   {
     artista: 'Marina Sena',
-    titulo: 'AmiÃºde (MoV.Cidade 2021)',
+    titulo: 'Amiúde (MoV.Cidade 2021)',
     videoId: '6cBc2N3xk6I',
   },
   {
@@ -99,7 +99,7 @@ const musicas = [
   },
   {
     artista: 'Gal Costa',
-    titulo: 'Divino Maravilhoso (4Âº Festival de MPB TV Record 1968)',
+    titulo: 'Divino Maravilhoso (4º Festival de MPB TV Record 1968)',
     videoId: 'mB0ubulCAYM',
   },
 ]
@@ -192,7 +192,7 @@ useEffect(() => {
 
         if (origemSecao === 'informatica') {
           return (
-            conteudo.area_conhecimento === 'InformÃ¡tica' &&
+            conteudo.area_conhecimento === 'Informática' &&
             conteudo.materia === materiaSelecionada
           )
         }
@@ -207,7 +207,7 @@ useEffect(() => {
             return [conteudo.id, imagens]
           } catch (erro) {
             console.error(
-              `Erro ao carregar imagens da publicaÃ§Ã£o ${conteudo.id}:`,
+              `Erro ao carregar imagens da publicação ${conteudo.id}:`,
               erro,
             )
             return [conteudo.id, []]
@@ -283,7 +283,7 @@ useEffect(() => {
         type="button"
         onClick={voltarPagina}
       >
-        â† Voltar
+        ← Voltar
       </button>
     )
   }
@@ -388,7 +388,7 @@ async function sair() {
     await realizarLogout(accessToken)
   } catch (erro) {
     console.error(
-      'Erro ao encerrar sessÃ£o no servidor:',
+      'Erro ao encerrar sessão no servidor:',
       erro,
     )
   } finally {
@@ -417,7 +417,7 @@ async function publicarConteudo(evento) {
 
     area_conhecimento:
       origemSecao === 'informatica'
-        ? 'InformÃ¡tica'
+        ? 'Informática'
         : areaSelecionada,
 
     materia:
@@ -459,7 +459,7 @@ async function salvarEdicao(evento, conteudo) {
   evento.preventDefault()
 
   if (!descricaoEdicao.trim()) {
-    setErroEdicao('A descriÃ§Ã£o nÃ£o pode ficar vazia.')
+    setErroEdicao('A descrição não pode ficar vazia.')
     return
   }
 
@@ -494,7 +494,7 @@ async function salvarEdicao(evento, conteudo) {
 
 async function removerConteudo(conteudo) {
   const confirmar = window.confirm(
-    'Tem certeza de que deseja excluir esta publicaÃ§Ã£o?',
+    'Tem certeza de que deseja excluir esta publicação?',
   )
 
   if (!confirmar) return
@@ -625,12 +625,12 @@ async function removerImagem(conteudo, imagem) {
             <h3>Um pouquinho sobre mim...</h3>
 
             <p>
-              Sou o Guilherme AssunÃ§Ã£o dos Santos, tenho 17 anos.
-              Gosto de mÃºsica e novelas. A maior parte das minhas
-              leituras deste ano foram mangÃ¡s de comÃ©dia, romance
+              Sou o Guilherme Assunção dos Santos, tenho 17 anos.
+              Gosto de música e novelas. A maior parte das minhas
+              leituras deste ano foram mangás de comédia, romance
               e drama, e livros de suspense e terror. Eu escrevo
-              tambÃ©m... tenho um livro com quase 20 mil palavras.
-              Sempre que posso, escrevo um capÃ­tulo novo dele e
+              também... tenho um livro com quase 20 mil palavras.
+              Sempre que posso, escrevo um capítulo novo dele e
               posto na internet.
             </p>
           </section>
@@ -639,7 +639,7 @@ async function removerImagem(conteudo, imagem) {
             <h3>Minha fita musical</h3>
 
             <p>
-              Algumas mÃºsicas que escolhi para compartilhar!
+              Algumas músicas que escolhi para compartilhar!
             </p>
 
             <div className="fita-cassete">
@@ -649,7 +649,7 @@ async function removerImagem(conteudo, imagem) {
                 </span>
 
                 <span className="subtitulo-etiqueta">
-                  LADO A â€” PLAYLIST
+                  LADO A — PLAYLIST
                 </span>
 
                 <ol className="lista-musicas">
@@ -670,7 +670,7 @@ async function removerImagem(conteudo, imagem) {
                         <span>{indice + 1}.</span>
                         <span>
                           <strong>{musica.artista}</strong>
-                          {' â€” '}
+                          {' — '}
                           {musica.titulo}
                         </span>
                       </button>
@@ -685,8 +685,8 @@ async function removerImagem(conteudo, imagem) {
                 </div>
 
                 <div className="janela-fita">
-                  <span>â™ª</span>
-                  <span>â™«</span>
+                  <span>♪</span>
+                  <span>♫</span>
                 </div>
 
                 <div className="rolo-fita rolo-direito">
@@ -697,7 +697,7 @@ async function removerImagem(conteudo, imagem) {
 
             <div className="player-musica">
               <h4>
-                Tocando: {musicaSelecionada.artista} â€”{' '}
+                Tocando: {musicaSelecionada.artista} —{' '}
                 {musicaSelecionada.titulo}
               </h4>
 
@@ -705,7 +705,7 @@ async function removerImagem(conteudo, imagem) {
                 <iframe
                   key={musicaSelecionada.videoId}
                   src={`https://www.youtube-nocookie.com/embed/${musicaSelecionada.videoId}`}
-                  title={`VÃ­deo de ${musicaSelecionada.artista} - ${musicaSelecionada.titulo}`}
+                  title={`Vídeo de ${musicaSelecionada.artista} - ${musicaSelecionada.titulo}`}
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                   referrerPolicy="strict-origin-when-cross-origin"
                   allowFullScreen
@@ -731,7 +731,7 @@ async function removerImagem(conteudo, imagem) {
             <h2 className="titulo-pagina-conteudo">
               {bimestres.find(
                 (bimestre) => bimestre.numero === bimestreSelecionado,
-              )?.nome} â€” {areaSelecionada}
+              )?.nome} — {areaSelecionada}
             </h2>
 
             {renderizarSecoes(
@@ -765,15 +765,15 @@ if (paginaAtual === 'secao') {
   let contexto = ''
 
   if (origemSecao === 'anual') {
-    contexto = `Ãrea do conhecimento: ${areaSelecionada}`
+    contexto = `Área do conhecimento: ${areaSelecionada}`
   } else if (origemSecao === 'bimestre') {
     const nomeBimestre = bimestres.find(
       (bimestre) => bimestre.numero === bimestreSelecionado,
     )?.nome
 
-    contexto = `${nomeBimestre} â€” ${areaSelecionada}`
+    contexto = `${nomeBimestre} — ${areaSelecionada}`
   } else if (origemSecao === 'informatica') {
-    contexto = `MatÃ©ria: ${materiaSelecionada}`
+    contexto = `Matéria: ${materiaSelecionada}`
   }
 
   const conteudosDaSecao = conteudos.filter((conteudo) => {
@@ -797,7 +797,7 @@ if (paginaAtual === 'secao') {
 
     if (origemSecao === 'informatica') {
       return (
-        conteudo.area_conhecimento === 'InformÃ¡tica' &&
+        conteudo.area_conhecimento === 'Informática' &&
         conteudo.materia === materiaSelecionada
       )
     }
@@ -829,12 +829,12 @@ if (paginaAtual === 'secao') {
           setFormularioPublicacaoAberto(true)
         }}
       >
-        Adicionar publicaÃ§Ã£o
+        Adicionar publicação
       </button>
     ) : (
       <form onSubmit={publicarConteudo}>
         <label htmlFor="descricao-publicacao">
-          Texto da publicaÃ§Ã£o
+          Texto da publicação
         </label>
 
         <textarea
@@ -843,7 +843,7 @@ if (paginaAtual === 'secao') {
           onChange={(evento) =>
             setDescricaoPublicacao(evento.target.value)
           }
-          placeholder="Escreva sobre seus aprendizados e experiÃªncias..."
+          placeholder="Escreva sobre seus aprendizados e experiências..."
           rows={6}
           required
         />
@@ -879,12 +879,12 @@ if (paginaAtual === 'secao') {
 )}
 
         {carregandoConteudos && (
-          <p>Carregando publicaÃ§Ãµes...</p>
+          <p>Carregando publicações...</p>
         )}
 
         {erroConteudos && (
           <p role="alert">
-            NÃ£o foi possÃ­vel carregar as publicaÃ§Ãµes: {erroConteudos}
+            Não foi possível carregar as publicações: {erroConteudos}
           </p>
         )}
 
@@ -892,7 +892,7 @@ if (paginaAtual === 'secao') {
           !erroConteudos &&
           conteudosDaSecao.length === 0 && (
             <p>
-              Ainda nÃ£o hÃ¡ publicaÃ§Ãµes nesta seÃ§Ã£o.
+              Ainda não há publicações nesta seção.
             </p>
           )}
 
@@ -914,7 +914,7 @@ if (paginaAtual === 'secao') {
   {conteudoEmEdicao === conteudo.id ? (
     <form onSubmit={(evento) => salvarEdicao(evento, conteudo)}>
       <label htmlFor={`edicao-${conteudo.id}`}>
-        Editar publicaÃ§Ã£o
+        Editar publicação
       </label>
 
       <textarea
@@ -934,7 +934,7 @@ if (paginaAtual === 'secao') {
         className="botao-opcao-modal"
         disabled={carregandoEdicao}
       >
-        {carregandoEdicao ? 'Salvando...' : 'Salvar alteraÃ§Ãµes'}
+        {carregandoEdicao ? 'Salvando...' : 'Salvar alterações'}
       </button>
 
       <button
@@ -1067,7 +1067,7 @@ if (paginaAtual === 'secao') {
             type="button"
             onClick={abrirModalInformatica}
           >
-            InformÃ¡tica
+            Informática
           </button>
         </div>
       </>
@@ -1076,7 +1076,7 @@ if (paginaAtual === 'secao') {
 
   return (
     <div className="pagina">
-      <h1 className="titulo-principal">PortfÃ³lio</h1>
+      <h1 className="titulo-principal">Portfólio</h1>
 
       <main className="painel-principal">
         <header className="janela-boas-vindas">
@@ -1085,15 +1085,15 @@ if (paginaAtual === 'secao') {
 
             <div className="controles-janela" aria-hidden="true">
               <span>_</span>
-              <span>â–¡</span>
-              <span>Ã—</span>
+              <span>□</span>
+              <span>×</span>
             </div>
           </div>
 
           <div className="conteudo-boas-vindas">
             <div className="mensagem-boas-vindas">
-              <h2>Bem-vindo(a) ao meu PortfÃ³lio!</h2>
-              <p>ReflexÃµes, projetos e aprendizados</p>
+              <h2>Bem-vindo(a) ao meu Portfólio!</h2>
+              <p>Reflexões, projetos e aprendizados</p>
             </div>
 
             <div className="espaco-personagem">
@@ -1138,7 +1138,7 @@ if (paginaAtual === 'secao') {
           >
             <div className="modal-cabecalho">
               <h2 id="titulo-modal-bimestre">
-                Escolha uma Ã¡rea do conhecimento
+                Escolha uma área do conhecimento
               </h2>
 
               <button
@@ -1147,12 +1147,12 @@ if (paginaAtual === 'secao') {
                 onClick={() => setModalAberto(null)}
                 aria-label="Fechar janela"
               >
-                Ã—
+                ×
               </button>
             </div>
 
             <p>
-              Selecione a Ã¡rea para visualizar o conteÃºdo do{' '}
+              Selecione a área para visualizar o conteúdo do{' '}
               {bimestres.find(
                 (bimestre) => bimestre.numero === bimestreSelecionado,
               )?.nome}.
@@ -1188,7 +1188,7 @@ if (paginaAtual === 'secao') {
           >
             <div className="modal-cabecalho">
               <h2 id="titulo-modal-informatica">
-                MatÃ©rias de InformÃ¡tica
+                Matérias de Informática
               </h2>
 
               <button
@@ -1197,7 +1197,7 @@ if (paginaAtual === 'secao') {
                 onClick={() => setModalAberto(null)}
                 aria-label="Fechar janela"
               >
-                Ã—
+                ×
               </button>
             </div>
 
@@ -1231,7 +1231,7 @@ if (paginaAtual === 'secao') {
           >
             <div className="modal-cabecalho">
               <h2 id="titulo-modal-secao">
-                Escolha uma Ã¡rea do conhecimento
+                Escolha uma área do conhecimento
               </h2>
 
               <button
@@ -1240,12 +1240,12 @@ if (paginaAtual === 'secao') {
                 onClick={() => setModalAberto(null)}
                 aria-label="Fechar janela"
               >
-                Ã—
+                ×
               </button>
             </div>
 
             <p>
-              Selecione a Ã¡rea para acessar a seÃ§Ã£o:
+              Selecione a área para acessar a seção:
               {' '}{secaoSelecionada}.
             </p>
 
@@ -1288,12 +1288,12 @@ if (paginaAtual === 'secao') {
           onClick={() => setModalAberto(null)}
           aria-label="Fechar janela"
         >
-          Ã—
+          ×
         </button>
       </div>
 
       <p>
-        Entre com sua conta autorizada para gerenciar o portfÃ³lio.
+        Entre com sua conta autorizada para gerenciar o portfólio.
       </p>
 
       <form
